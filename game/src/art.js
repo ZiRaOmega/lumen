@@ -38,64 +38,66 @@ export function drawFlame(ctx, x, y, size, clock, tint = PALETTE.flame) {
 /** The lantern-bearer from above: a hooded figure, its cloak trailing, and the lantern it holds out. */
 export function drawBearer(ctx, x, y, size, clock, facing, walking) {
   const bob = walking ? Math.sin(clock * 20) * size * 0.04 : 0;
-  // the lantern's light is drawn under everything, a wide warm pool
-  const glow = ctx.createRadialGradient(x, y, 0, x, y, size * 1.9);
-  glow.addColorStop(0, 'rgba(255, 214, 150, 0.55)');
-  glow.addColorStop(0.35, 'rgba(255, 196, 107, 0.22)');
+  const glow = ctx.createRadialGradient(x, y, 0, x, y, size * 1.7);
+  glow.addColorStop(0, 'rgba(255, 214, 150, 0.6)');
+  glow.addColorStop(0.35, 'rgba(255, 196, 107, 0.24)');
   glow.addColorStop(1, 'rgba(255, 180, 90, 0)');
   ctx.fillStyle = glow;
   ctx.beginPath();
-  ctx.arc(x, y, size * 1.9, 0, Math.PI * 2);
+  ctx.arc(x, y, size * 1.7, 0, Math.PI * 2);
   ctx.fill();
   ctx.save();
   ctx.translate(x, y + bob);
   ctx.rotate(facing === 1 ? Math.PI / 2 : facing === 2 ? Math.PI : facing === 3 ? -Math.PI / 2 : 0);
-  outlined(ctx, size, 0.07);
-  // the cloak, trailing behind the walk
-  const cloak = ctx.createLinearGradient(0, -size * 0.5, 0, size * 0.9);
-  cloak.addColorStop(0, '#3fa8bd');
-  cloak.addColorStop(1, '#134656');
+  outlined(ctx, size, 0.08);
+  // the cloak: broad at the hem, a hood on top, seen from above
+  const cloak = ctx.createLinearGradient(0, -size * 0.6, 0, size * 0.8);
+  cloak.addColorStop(0, '#4fc0d6');
+  cloak.addColorStop(1, '#0f3d4d');
   ctx.fillStyle = cloak;
   ctx.beginPath();
-  ctx.moveTo(0, -size * 0.62);
-  ctx.quadraticCurveTo(size * 0.46, -size * 0.34, size * 0.34, size * 0.62);
-  ctx.quadraticCurveTo(0, size * 0.95, -size * 0.34, size * 0.62);
-  ctx.quadraticCurveTo(-size * 0.46, -size * 0.34, 0, -size * 0.62);
+  ctx.moveTo(0, -size * 0.72);
+  ctx.quadraticCurveTo(size * 0.52, -size * 0.4, size * 0.4, size * 0.5);
+  ctx.quadraticCurveTo(0, size * 0.92, -size * 0.4, size * 0.5);
+  ctx.quadraticCurveTo(-size * 0.52, -size * 0.4, 0, -size * 0.72);
   ctx.closePath();
   ctx.fill();
   ctx.stroke();
-  // shoulders and the hood
-  ctx.fillStyle = '#2b7f8f';
+  // shoulders, then the hood, then its dark opening with two lit eyes
+  ctx.fillStyle = '#2f97ac';
   ctx.beginPath();
-  ctx.ellipse(0, -size * 0.1, size * 0.38, size * 0.34, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, -size * 0.3, size * 0.42, size * 0.3, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#1b5b6b';
+  ctx.fillStyle = '#1a6072';
   ctx.beginPath();
-  ctx.ellipse(0, -size * 0.3, size * 0.28, size * 0.25, 0, 0, Math.PI * 2);
+  ctx.ellipse(0, -size * 0.42, size * 0.3, size * 0.26, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#05121a';
+  ctx.fillStyle = '#04141c';
   ctx.beginPath();
-  ctx.ellipse(size * 0.07, -size * 0.32, size * 0.16, size * 0.13, 0, 0, Math.PI * 2);
+  ctx.ellipse(size * 0.06, -size * 0.44, size * 0.17, size * 0.14, 0, 0, Math.PI * 2);
   ctx.fill();
-  // the arm out to the lantern, and the lantern itself
+  ctx.fillStyle = '#e8feff';
+  ctx.beginPath();
+  ctx.ellipse(size * 0.02, -size * 0.44, size * 0.035, size * 0.028, 0, 0, Math.PI * 2);
+  ctx.ellipse(size * 0.12, -size * 0.44, size * 0.035, size * 0.028, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // the arm and the lantern it holds out ahead
   ctx.strokeStyle = '#3fa8bd';
-  ctx.lineWidth = size * 0.1;
+  ctx.lineWidth = size * 0.13;
   ctx.beginPath();
-  ctx.moveTo(size * 0.14, -size * 0.1);
-  ctx.lineTo(size * 0.5, -size * 0.22);
+  ctx.moveTo(size * 0.2, -size * 0.22);
+  ctx.lineTo(size * 0.56, -size * 0.34);
   ctx.stroke();
-  ctx.fillStyle = '#2a1f14';
-  ctx.fillRect(size * 0.44, -size * 0.34, size * 0.16, size * 0.2);
-  ctx.strokeStyle = '#8a6a3a';
-  ctx.lineWidth = size * 0.03;
-  ctx.strokeRect(size * 0.44, -size * 0.34, size * 0.16, size * 0.2);
+  ctx.fillStyle = '#241a10';
+  ctx.fillRect(size * 0.5, -size * 0.52, size * 0.22, size * 0.24);
+  ctx.strokeStyle = '#9b7a45';
+  ctx.lineWidth = size * 0.035;
+  ctx.strokeRect(size * 0.5, -size * 0.52, size * 0.22, size * 0.24);
   ctx.restore();
-  // the flame, drawn unrotated so it always burns upright
-  const tipX = x + Math.cos(facing === 1 ? Math.PI / 2 : facing === 2 ? Math.PI : facing === 3 ? -Math.PI / 2 : 0) * size * 0.5;
-  const tipY = y + Math.sin(facing === 1 ? Math.PI / 2 : facing === 2 ? Math.PI : facing === 3 ? -Math.PI / 2 : 0) * size * 0.5;
-  drawFlame(ctx, tipX, tipY, size * 0.1, clock);
+  const angle = facing === 1 ? Math.PI / 2 : facing === 2 ? Math.PI : facing === 3 ? -Math.PI / 2 : 0;
+  drawFlame(ctx, x + Math.cos(angle) * size * 0.61, y + Math.sin(angle) * size * 0.61 - size * 0.34, size * 0.13, clock);
 }
 
 /** A sigil of the door: a warm teal mark on a dark disc, with the rune of the floor in it. */

@@ -33,7 +33,7 @@ function clockText(seconds) {
 
 /** Where the floor plan sits on the screen: its centre and cell size, chosen to fit the window. */
 function layout(level) {
-  const room = { left: 60, right: VIEW.width - 330, top: 96, bottom: VIEW.height - 40 };
+  const room = { left: 34, right: VIEW.width - 306, top: 82, bottom: VIEW.height - 22 };
   const size = Math.min((room.right - room.left) / level.cols, (room.bottom - room.top) / level.rows, CELL * 1.35);
   return {
     size,
@@ -51,13 +51,13 @@ function drawCell(ctx, level, view, cell, lit, clock) {
   const y = originY + row * size;
   const walls = level.maze.walls[cell];
   const walked = level.trail.includes(cell);
-  const shade = Math.max(walked ? 0.26 : 0.085, lit);
+  const shade = Math.max(walked ? 0.3 : 0.075, lit);
   ctx.globalAlpha = Math.min(1, shade);
   ctx.fillStyle = PALETTE.floor;
   ctx.fillRect(x, y, size, size);
   if (walked) {
-    ctx.fillStyle = 'rgba(255, 196, 107, 0.14)';
-    ctx.fillRect(x + 2, y + 2, size - 4, size - 4);
+    ctx.fillStyle = 'rgba(255, 196, 107, 0.17)';
+    ctx.fillRect(x + 1.5, y + 1.5, size - 3, size - 3);
   }
   if (lit > 0.5) {
     ctx.fillStyle = `rgba(255, 196, 107, ${0.05 * lit})`;
@@ -139,7 +139,7 @@ export function createRenderer(canvas) {
     }
     level.shards.forEach((cell, index) => {
       const point = at(cell);
-      drawSigil(ctx, point.x, point.y, plan.size * 0.2, now, index * 1.7 + level.number);
+      drawSigil(ctx, point.x, point.y, plan.size * 0.26, now, index * 1.7 + level.number);
     });
     for (const cell of level.sconces) {
       const point = at(cell);
@@ -164,7 +164,12 @@ export function createRenderer(canvas) {
     const t = Math.min(1, level.player.progress);
     const px = from.x + (to.x - from.x) * t;
     const py = from.y + (to.y - from.y) * t;
-    drawBearer(ctx, px, py, plan.size * 0.92, now, level.player.facing, level.player.progress < 1);
+    ctx.strokeStyle = 'rgba(255, 196, 107, 0.5)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(px, py, plan.size * 0.46, 0, Math.PI * 2);
+    ctx.stroke();
+    drawBearer(ctx, px, py, plan.size * 0.98, now, level.player.facing, level.player.progress < 1);
   }
 
   function drawMap(app) {
@@ -251,7 +256,8 @@ export function createRenderer(canvas) {
     label(ctx, 'LUMEN', VIEW.width - 28, 24, 12, PALETTE.amber, { weight: 800, align: 'right' });
     if (app.muted) label(ctx, 'muted (M)', VIEW.width - 28, 72, 12, PALETTE.dim, { align: 'right' });
 
-    drawCompass(ctx, VIEW.width - 96, VIEW.height - 96, 34, app.bearing ?? 0, app.clock);
+    drawCompass(ctx, VIEW.width - 96, VIEW.height - 118, 34, app.bearing ?? 0, app.clock);
+    label(ctx, 'THE DOOR', VIEW.width - 96, VIEW.height - 62, 10, 'rgba(255, 196, 107, 0.8)', { align: 'center', weight: 800 });
     if (level.sealedNotice > 0) {
       panel(ctx, VIEW.width / 2 - 220, 92, 440, 44, 'rgba(60, 12, 20, 0.9)');
       label(ctx, `The door is sealed: ${level.shards.length} sigil${level.shards.length > 1 ? 's' : ''} still lost`, VIEW.width / 2, 120, 16, '#ffb3b3', { align: 'center', weight: 700 });
