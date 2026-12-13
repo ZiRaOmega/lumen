@@ -197,7 +197,7 @@ export function createRenderer(canvas) {
     const x = VIEW.width - width - 58;
     const y = 150;
     panel(ctx, x - 16, y - 40, width + 32, height + 72);
-    label(ctx, 'THE FLOOR SO FAR', x, y - 18, 11, PALETTE.amber, { weight: 800 });
+    label(ctx, 'THE FLOOR SO FAR', x, y - 20, 15, PALETTE.amber, { weight: 800 });
     for (let cell = 0; cell < level.maze.walls.length; cell += 1) {
       if (!level.explored[cell]) continue;
       const col = cell % level.cols;
@@ -235,7 +235,7 @@ export function createRenderer(canvas) {
     ctx.beginPath();
     ctx.arc(x + (here % level.cols) * size + size / 2, y + Math.floor(here / level.cols) * size + size / 2, 3.6, 0, Math.PI * 2);
     ctx.fill();
-    label(ctx, level.trail.length > 1 ? `${level.trail.length} cells walked` : 'not a step yet', x, y + height + 20, 12, PALETTE.dim, { weight: 600 });
+    label(ctx, level.trail.length > 1 ? `${level.trail.length} cells walked` : 'not a step yet', x, y + height + 24, 16, PALETTE.dim, { weight: 700 });
   }
 
   function drawHud(app) {
@@ -246,7 +246,7 @@ export function createRenderer(canvas) {
     ctx.fillStyle = 'rgba(255, 196, 107, 0.25)';
     ctx.fillRect(0, 58, VIEW.width, 1);
 
-    label(ctx, `FLOOR ${level.number} OF ${LEVELS}  ·  ${level.cols}×${level.rows}`, 28, 24, 12, PALETTE.amber, { weight: 800 });
+    label(ctx, `FLOOR ${level.number} OF ${LEVELS}  ·  ${level.cols}×${level.rows}`, 28, 26, 16, PALETTE.amber, { weight: 800 });
     label(ctx, `Clock  ${clockText(totalTime(level))}`, 28, 46, 20, PALETTE.ink, { weight: 800 });
     label(ctx, `Steps  ${level.steps}`, 240, 46, 18, PALETTE.dim);
     label(ctx, 'Sigils', 372, 46, 18, PALETTE.dim, { weight: 700 });
@@ -266,15 +266,15 @@ export function createRenderer(canvas) {
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
-    if (level.penalty > 0) label(ctx, `Wisps cost you ${Math.round(level.penalty)}s`, 590, 46, 15, PALETTE.blood, { weight: 600 });
+    if (level.penalty > 0) label(ctx, `Wisps cost you ${Math.round(level.penalty)}s`, 590, 46, 19, PALETTE.blood, { weight: 700 });
 
     const total = run.levels.reduce((sum, entry) => sum + entry.time + entry.penalty, 0);
     label(ctx, `Run  ${clockText(total + (run.level.solved ? 0 : totalTime(level)))}`, VIEW.width - 28, 46, 20, PALETTE.ink, { weight: 800, align: 'right' });
-    label(ctx, 'LUMEN', VIEW.width - 28, 24, 12, PALETTE.amber, { weight: 800, align: 'right' });
+    label(ctx, 'LUMEN', VIEW.width - 28, 26, 15, PALETTE.amber, { weight: 800, align: 'right' });
     if (app.muted) label(ctx, 'muted (M)', VIEW.width - 28, 72, 12, PALETTE.dim, { align: 'right' });
 
     drawCompass(ctx, VIEW.width - 96, VIEW.height - 118, 34, app.bearing ?? 0, app.clock);
-    label(ctx, 'THE DOOR', VIEW.width - 96, VIEW.height - 62, 10, 'rgba(255, 196, 107, 0.8)', { align: 'center', weight: 800 });
+    label(ctx, 'THE DOOR', VIEW.width - 96, VIEW.height - 58, 17, 'rgba(255, 196, 107, 0.9)', { align: 'center', weight: 800 });
     if (level.sealedNotice > 0) {
       panel(ctx, VIEW.width / 2 - 220, 92, 440, 44, 'rgba(60, 12, 20, 0.9)');
       label(ctx, `The door is sealed: ${level.shards.length} sigil${level.shards.length > 1 ? 's' : ''} still lost`, VIEW.width / 2, 120, 16, '#ffb3b3', { align: 'center', weight: 700 });
