@@ -321,37 +321,42 @@ export function createRenderer(canvas) {
 
   function drawFloorClear(app) {
     const level = app.run.level;
-    ctx.fillStyle = 'rgba(4, 4, 8, 0.82)';
+    ctx.fillStyle = 'rgba(4, 4, 8, 0.9)';
     ctx.fillRect(0, 0, VIEW.width, VIEW.height);
     const next = level.number + 1;
-    const size = Math.min(34, 300 / level.rows);
+    const size = Math.min(40, 320 / level.rows);
     const width = level.cols * size;
     const height = level.rows * size;
     panel(ctx, VIEW.width / 2 - 360, 108, 720, 548);
-    label(ctx, `FLOOR ${level.number} LIT`, VIEW.width / 2, 172, 14, PALETTE.amber, { align: 'center', weight: 800 });
-    label(ctx, next <= LEVELS ? 'The stair continues down' : 'The last door opens on the sky', VIEW.width / 2, 212, 34, PALETTE.ink, { align: 'center', family: FONT.title, weight: 700 });
-    label(ctx, `${clockText(totalTime(level))} on this floor   ·   ${level.steps} steps   ·   ${level.penalty > 0 ? `${Math.round(level.penalty)}s lost to wisps` : 'no wisp found you'}`, VIEW.width / 2, 244, 16, PALETTE.dim, { align: 'center' });
+    label(ctx, `FLOOR ${level.number} LIT`, VIEW.width / 2, 168, 18, PALETTE.amber, { align: 'center', weight: 800 });
+    label(ctx, next <= LEVELS ? 'The stair continues down' : 'The last door opens on the sky', VIEW.width / 2, 212, 42, PALETTE.ink, { align: 'center', family: FONT.title, weight: 700 });
+    label(ctx, `${clockText(totalTime(level))} on this floor   ·   ${level.steps} steps   ·   ${level.penalty > 0 ? `${Math.round(level.penalty)}s lost to wisps` : 'no wisp found you'}`, VIEW.width / 2, 250, 20, PALETTE.ink, { align: 'center', weight: 600 });
     // the floor, drawn small and complete: the plan as it was walked
     const x = VIEW.width / 2 - width / 2;
     const y = 274;
     for (let cell = 0; cell < level.maze.walls.length; cell += 1) {
       const cx = x + (cell % level.cols) * size;
       const cy = y + Math.floor(cell / level.cols) * size;
-      ctx.fillStyle = level.trail.includes(cell) ? 'rgba(255, 196, 107, 0.4)' : 'rgba(246, 236, 219, 0.2)';
+      ctx.fillStyle = level.trail.includes(cell) ? 'rgba(255, 196, 107, 0.62)' : 'rgba(246, 236, 219, 0.26)';
       ctx.fillRect(cx + 1, cy + 1, size - 2, size - 2);
-      ctx.fillStyle = 'rgba(70, 62, 80, 0.95)';
+      ctx.fillStyle = 'rgba(120, 108, 134, 0.95)';
       if ((level.maze.walls[cell] & 1) !== 0) ctx.fillRect(cx, cy, size, 2);
       if ((level.maze.walls[cell] & 2) !== 0) ctx.fillRect(cx + size - 2, cy, 2, size);
       if ((level.maze.walls[cell] & 4) !== 0) ctx.fillRect(cx, cy + size - 2, size, 2);
       if ((level.maze.walls[cell] & 8) !== 0) ctx.fillRect(cx, cy, 2, size);
     }
+    const doorX = x + (level.exit % level.cols) * size + size / 2;
+    const doorY = y + Math.floor(level.exit / level.cols) * size + size / 2;
     ctx.fillStyle = PALETTE.gold;
     ctx.beginPath();
-    ctx.arc(x + (level.exit % level.cols) * size + size / 2, y + Math.floor(level.exit / level.cols) * size + size / 2, 5, 0, Math.PI * 2);
+    ctx.arc(doorX, doorY, size * 0.3, 0, Math.PI * 2);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(4, 4, 8, 0.85)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
     const below = y + height + 40;
-    if (app.clock > (app.clearAt ?? 0) + 0.4) label(ctx, next <= LEVELS ? 'Press Enter to go down' : 'Press Enter for the ledger', VIEW.width / 2, below, 22, PALETTE.amber, { align: 'center', weight: 800 });
-    label(ctx, `Run clock  ${clockText(app.run.levels.reduce((sum, entry) => sum + entry.time + entry.penalty, 0))}`, VIEW.width / 2, below + 30, 16, PALETTE.dim, { align: 'center' });
+    if (app.clock > (app.clearAt ?? 0) + 0.4) label(ctx, next <= LEVELS ? 'Press Enter to go down' : 'Press Enter for the ledger', VIEW.width / 2, below, 28, PALETTE.amber, { align: 'center', weight: 800 });
+    label(ctx, `Run clock  ${clockText(app.run.levels.reduce((sum, entry) => sum + entry.time + entry.penalty, 0))}`, VIEW.width / 2, below + 34, 20, PALETTE.ink, { align: 'center', weight: 600 });
     hit('next', 0, 0, VIEW.width, VIEW.height);
   }
 
