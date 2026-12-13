@@ -4,6 +4,37 @@ import { distanceField, neighbours } from './maze.js';
 import { createLevel, exitBearing, reveal } from './level.js';
 import { createRandom } from './random.js';
 
+const ORDER = ['north', 'east', 'south', 'west'];
+
+/** Walks the whole floor, every cell once, as a completionist with a map in hand would. */
+function walkEverywhere(level) {
+  const seen = new Set([level.player.cell]);
+  const stack = [level.player.cell];
+  const visit = (cell) => {
+    level.player.from = level.player.cell;
+    level.player.cell = cell;
+    level.player.progress = 1;
+    level.trail.push(cell);
+    level.steps += 1;
+    const shard = level.shards.indexOf(cell);
+    if (shard >= 0) {
+      level.shards.splice(shard, 1);
+      level.shardsHeld += 1;
+    }
+    if (level.sconces.includes(cell) && !level.litSconces.includes(cell)) level.litSconces.push(cell);
+    reveal(level, cell, 1);
+    seen.add(cell);
+    stack.push(cell);
+  };
+  while (stack.length) {
+    const cell = stack.pop();
+    for (const { cell: next } of neighbours(level.maze, cell)) {
+      if (seen.has(next)) continue;
+      visit(next);
+    }
+  }
+}
+
 /** Walks the floor's own shortest road to `goal`, taking what lies on it as a player would. */
 function walkTo(level, goal) {
   const distance = distanceField(level.maze, goal);
@@ -77,14 +108,25 @@ export function stageShot(app, name, seed) {
     run.levels = [{ time: 52, penalty: 0, steps: 61 }];
     app.screen = 'floorclear';
     app.clearAt = 0.2;
+  } else if (name === 'map') {
+    // a floor walked to its last cell: every sigil taken, the plan complete, the door burning gold
+    const walked = walkedFloor(seed, 4, ['shard']);
+    walkEverywhere(walked.level);
+    walked.level.player.facing = 2;
+    run.level = walked.level;
+    run.level.time = 96;
+    run.level.steps = run.level.trail.length - 1;
+    run.levels = [{ time: 52, penalty: 0, steps: 61 }, { time: 71, penalty: 5, steps: 88 }, { time: 64, penalty: 0, steps: 79 }];
+    run.screen = 'play';
   } else {
-    const floor = name === 'map' ? 4 : 3;
+    const floor = 3;
     const walked = pickedFloor(seed, floor, ['shard', 'sconce', 'door']);
     run.level = walked.level;
     run.levels = Array.from({ length: floor - 1 }, (_, index) => ({ time: 48 + index * 14, penalty: index % 3 === 2 ? 5 : 0, steps: 55 + index * 17 }));
-    app.screen = 'play';
+    run.screen = 'play';
   }
   app.run = run;
+  app.screen = run.screen ?? app.screen;
   app.bearing = exitBearing(run.level);
   app.frozen = name === 'clear' ? 1.6 : 1.2;
 }
