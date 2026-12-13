@@ -343,23 +343,26 @@ export function createRenderer(canvas) {
     ctx.fillStyle = '#07070d';
     ctx.fillRect(0, 0, VIEW.width, VIEW.height);
     label(ctx, 'THE LANTERN LEDGER', 640, 120, 46, PALETTE.gold, { align: 'center', family: FONT.title, weight: 700 });
-    label(ctx, `All ${LEVELS} floors lit in ${clockText(run.levels.reduce((sum, entry) => sum + entry.time + entry.penalty, 0))}`, 640, 168, 22, PALETTE.ink, { align: 'center', weight: 600 });
+    label(ctx, `All ${LEVELS} floors lit in ${clockText(run.levels.reduce((sum, entry) => sum + entry.time + entry.penalty, 0))}`, 640, 176, 28, PALETTE.ink, { align: 'center', weight: 700 });
+    // Each floor is a row a glance can read: the floor, its shape, the clock, the steps, and what the
+    // wisps cost. The numbers are the widest type on the screen, so they survive a shrunk contact sheet.
     run.levels.forEach((level, index) => {
-      const y = 236 + index * 62;
-      label(ctx, `Floor ${index + 1}`, 360, y, 20, PALETTE.dim, { weight: 700 });
-      label(ctx, level.shape ?? '', 470, y, 14, 'rgba(179, 168, 148, 0.8)');
-      label(ctx, clockText(level.time + level.penalty), 640, y, 22, PALETTE.ink, { weight: 800 });
-      label(ctx, `${level.steps} steps`, 780, y, 17, PALETTE.dim);
-      label(ctx, level.penalty > 0 ? `${Math.round(level.penalty)}s lost to a wisp` : 'no wisp found you', 900, y, 15, level.penalty > 0 ? PALETTE.blood : PALETTE.teal);
-      ctx.strokeStyle = 'rgba(255, 196, 107, 0.16)';
+      const y = 240 + index * 70;
+      label(ctx, `Floor ${index + 1}`, 300, y, 26, PALETTE.dim, { weight: 800 });
+      label(ctx, level.shape ?? '', 430, y, 17, 'rgba(190, 179, 158, 0.85)');
+      label(ctx, clockText(level.time + level.penalty), 690, y + 2, 34, PALETTE.ink, { weight: 800 });
+      label(ctx, `${level.steps} steps`, 806, y, 23, PALETTE.dim, { weight: 700 });
+      label(ctx, level.penalty > 0 ? `${Math.round(level.penalty)}s lost` : 'unharmed', 936, y, 21, level.penalty > 0 ? PALETTE.blood : PALETTE.teal, { weight: 700 });
+      ctx.strokeStyle = 'rgba(255, 196, 107, 0.18)';
+      ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(400, y + 18);
-      ctx.lineTo(960, y + 18);
+      ctx.moveTo(300, y + 22);
+      ctx.lineTo(1000, y + 22);
       ctx.stroke();
     });
     const fastest = run.levels.reduce((best, level, index) => (level.time + level.penalty < run.levels[best].time + run.levels[best].penalty ? index : best), 0);
-    label(ctx, `Quickest floor: ${fastest + 1}, in ${clockText(run.levels[fastest].time + run.levels[fastest].penalty)}   ·   ${run.levels.reduce((sum, level) => sum + level.steps, 0)} steps in all`, 640, 600, 16, PALETTE.dim, { align: 'center' });
-    label(ctx, 'Enter runs it again from a new seed', 640, 640, 20, PALETTE.amber, { align: 'center', weight: 700 });
+    label(ctx, `Quickest floor: ${fastest + 1}, in ${clockText(run.levels[fastest].time + run.levels[fastest].penalty)}   ·   ${run.levels.reduce((sum, level) => sum + level.steps, 0)} steps in all`, 640, 608, 21, PALETTE.dim, { align: 'center', weight: 600 });
+    label(ctx, 'Enter runs it again from a new seed', 640, 652, 24, PALETTE.amber, { align: 'center', weight: 800 });
     hit('again', 0, 0, VIEW.width, VIEW.height);
   }
 
