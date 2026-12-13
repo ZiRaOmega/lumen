@@ -137,6 +137,23 @@ export function createRenderer(canvas) {
       ctx.stroke();
       ctx.setLineDash([]);
     }
+    // the door says what it is and what it still wants, so the way out never reads as a prop
+    {
+      const room = plan.size * 0.95;
+      const text = sealed ? `THE DOOR · ${level.shards.length} SIGIL${level.shards.length === 1 ? '' : 'S'} LEFT` : 'THE DOOR · OPEN';
+      ctx.font = `800 ${Math.round(Math.max(9, plan.size * 0.2))}px ${FONT.ui}`;
+      const width = ctx.measureText(text).width + plan.size * 0.34;
+      const bx = Math.min(Math.max(door.x - width / 2, plan.x + 2), plan.x + level.cols * plan.size - width - 2);
+      const by = door.y - room * 0.62 - plan.size * 0.42;
+      ctx.fillStyle = 'rgba(6, 5, 11, 0.82)';
+      ctx.beginPath();
+      ctx.roundRect(bx, by, width, Math.max(14, plan.size * 0.3), 4);
+      ctx.fill();
+      ctx.strokeStyle = sealed ? 'rgba(255, 90, 110, 0.5)' : 'rgba(255, 196, 107, 0.7)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      label(ctx, text, bx + width / 2, by + Math.max(10, plan.size * 0.21), Math.max(9, plan.size * 0.2), sealed ? 'rgba(255, 160, 172, 0.95)' : PALETTE.gold, { align: 'center', weight: 800 });
+    }
     level.shards.forEach((cell, index) => {
       const point = at(cell);
       drawSigil(ctx, point.x, point.y, plan.size * 0.26, now, index * 1.7 + level.number);
