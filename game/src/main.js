@@ -28,7 +28,7 @@ function newRun(seed = Math.floor(Math.random() * 2 ** 31)) {
 
 function nextFloor() {
   const run = app.run;
-  run.levels.push({ time: run.level.time, penalty: run.level.penalty, steps: run.level.steps });
+  run.levels.push({ time: run.level.time, penalty: run.level.penalty, steps: run.level.steps, shape: `${run.level.cols}×${run.level.rows} · ${run.level.shardsHeld} sigils` });
   if (run.level.number >= LEVELS) {
     app.screen = 'ledger';
     return;

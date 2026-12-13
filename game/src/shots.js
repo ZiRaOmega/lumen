@@ -63,11 +63,11 @@ export function stageShot(app, name, seed) {
   if (name === 'leadger' || name === 'ledger') {
     run.level = walkedFloor(seed, 5, ['shard']).level;
     run.levels = [
-      { time: 52, penalty: 0, steps: 61 },
-      { time: 71, penalty: 5, steps: 88 },
-      { time: 64, penalty: 0, steps: 79 },
-      { time: 82, penalty: 0, steps: 96 },
-      { time: 74, penalty: 5, steps: 91 },
+      { time: 52, penalty: 0, steps: 61, shape: '9×7 · 2 sigils' },
+      { time: 71, penalty: 5, steps: 88, shape: '11×9 · 2 sigils' },
+      { time: 64, penalty: 0, steps: 79, shape: '13×9 · 3 sigils' },
+      { time: 82, penalty: 0, steps: 96, shape: '15×11 · 3 sigils' },
+      { time: 74, penalty: 5, steps: 91, shape: '17×11 · 4 sigils' },
     ];
     app.screen = 'ledger';
   } else if (name === 'clear') {

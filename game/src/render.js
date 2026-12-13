@@ -227,11 +227,11 @@ export function createRenderer(canvas) {
     label(ctx, `FLOOR ${level.number} OF ${LEVELS}`, 28, 24, 12, PALETTE.amber, { weight: 800 });
     label(ctx, `Clock  ${clockText(totalTime(level))}`, 28, 46, 20, PALETTE.ink, { weight: 800 });
     label(ctx, `Steps  ${level.steps}`, 240, 46, 18, PALETTE.dim);
-    label(ctx, 'Sigils', 380, 46, 18, PALETTE.dim, { weight: 700 });
+    label(ctx, 'Sigils', 372, 46, 18, PALETTE.dim, { weight: 700 });
     const held = level.shardsHeld;
     const lost = level.shards.length;
     for (let mark = 0; mark < held + lost; mark += 1) {
-      const cx = 452 + mark * 26;
+      const cx = 442 + mark * 26;
       ctx.beginPath();
       ctx.moveTo(cx, 32);
       ctx.lineTo(cx + 8, 38);
@@ -340,10 +340,11 @@ export function createRenderer(canvas) {
     label(ctx, `All ${LEVELS} floors lit in ${clockText(run.levels.reduce((sum, entry) => sum + entry.time + entry.penalty, 0))}`, 640, 168, 22, PALETTE.ink, { align: 'center', weight: 600 });
     run.levels.forEach((level, index) => {
       const y = 236 + index * 62;
-      label(ctx, `Floor ${index + 1}`, 420, y, 20, PALETTE.dim, { weight: 700 });
+      label(ctx, `Floor ${index + 1}`, 360, y, 20, PALETTE.dim, { weight: 700 });
+      label(ctx, level.shape ?? '', 470, y, 14, 'rgba(179, 168, 148, 0.8)');
       label(ctx, clockText(level.time + level.penalty), 640, y, 22, PALETTE.ink, { weight: 800 });
-      label(ctx, `${level.steps} steps`, 760, y, 17, PALETTE.dim);
-      label(ctx, level.penalty > 0 ? `${Math.round(level.penalty)}s lost to a wisp` : 'no wisp found you', 880, y, 15, level.penalty > 0 ? PALETTE.blood : PALETTE.teal);
+      label(ctx, `${level.steps} steps`, 780, y, 17, PALETTE.dim);
+      label(ctx, level.penalty > 0 ? `${Math.round(level.penalty)}s lost to a wisp` : 'no wisp found you', 900, y, 15, level.penalty > 0 ? PALETTE.blood : PALETTE.teal);
       ctx.strokeStyle = 'rgba(255, 196, 107, 0.16)';
       ctx.beginPath();
       ctx.moveTo(400, y + 18);
