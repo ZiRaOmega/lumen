@@ -246,7 +246,7 @@ export function createRenderer(canvas) {
     ctx.fillStyle = 'rgba(255, 196, 107, 0.25)';
     ctx.fillRect(0, 58, VIEW.width, 1);
 
-    label(ctx, `FLOOR ${level.number} OF ${LEVELS}`, 28, 24, 12, PALETTE.amber, { weight: 800 });
+    label(ctx, `FLOOR ${level.number} OF ${LEVELS}  ·  ${level.cols}×${level.rows}`, 28, 24, 12, PALETTE.amber, { weight: 800 });
     label(ctx, `Clock  ${clockText(totalTime(level))}`, 28, 46, 20, PALETTE.ink, { weight: 800 });
     label(ctx, `Steps  ${level.steps}`, 240, 46, 18, PALETTE.dim);
     label(ctx, 'Sigils', 372, 46, 18, PALETTE.dim, { weight: 700 });
